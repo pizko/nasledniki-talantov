@@ -4,7 +4,7 @@ const good = (f) => (f.type === "tel" ? /^[78]?\d{10}$/.test(f.value.replace(/\D
 const req = [...form.querySelectorAll("[required]")];
 const test = (f) => { const ok = good(f); f.setAttribute("aria-invalid", !ok); document.getElementById("x-" + f.name).hidden = ok; return ok; };
 const want = new URLSearchParams(location.search).get("event"); if (want && [...form.elements.event.options].some((o) => o.value === want)) form.elements.event.value = want;
-req.forEach((f) => f.addEventListener("change", () => { if (f.hasAttribute("aria-invalid")) test(f); }));
+req.forEach((f) => f.addEventListener("input", () => { if (f.hasAttribute("aria-invalid")) test(f); }));
 form.addEventListener("submit", (e) => {
   e.preventDefault(); const bad = req.filter((f) => !test(f)); if (bad.length) return bad[0].focus();
   const lines = [...form.querySelectorAll("[data-label]")].filter((f) => f.value.trim()).map((f) => `${f.dataset.label}: ${f.tagName === "SELECT" ? f.selectedOptions[0].text : f.value.trim()}`);
