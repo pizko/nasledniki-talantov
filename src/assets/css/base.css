@@ -1,0 +1,25 @@
+@font-face{font-family:Oswald;src:url(../fonts/oswald-rub.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+20BD}
+@font-face{font-family:Manrope;src:url(../fonts/manrope-rub.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+20BD}
+@font-face{font-family:Oswald;src:url(../fonts/oswald-cyrillic-wght-normal.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Oswald;src:url(../fonts/oswald-latin-wght-normal.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Manrope;src:url(../fonts/manrope-cyrillic-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;src:url(../fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--night:#090d1b;--paper:#f2f4ff;--blue:#283de0;--lime:#dbff62;--dim:#a9b1d6;--soft:#4b5377;--pad:clamp(20px,4.4vw,84px);--poster:Oswald,"Arial Narrow",sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--paper);font:450 clamp(17px,1vw + 4px,19px)/1.55 Manrope,Arial,sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset,blockquote,pre{margin:0;padding:0;border:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--poster);font-weight:700;line-height:1.02;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,84px)}
+h3{font-size:26px}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.07em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--lime);color:var(--night);padding:12px 18px;z-index:50}
+.skip:focus{top:12px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -1,0 +1,4 @@
+<nav class="crumbs" aria-label="Хлебные крошки"><ol itemscope itemtype="https://schema.org/BreadcrumbList">
+<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/"><span itemprop="name">Главная</span></a><meta itemprop="position" content="1"></li>
+{% if parent %}<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="{{ parent[0] }}"><span itemprop="name">{{ parent[1] }}</span></a><meta itemprop="position" content="2"></li>{% endif %}
+<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name" aria-current="page">{{ crumb }}</span><meta itemprop="position" content="{{ 3 if parent else 2 }}"></li></ol></nav>

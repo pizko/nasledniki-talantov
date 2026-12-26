@@ -1,0 +1,64 @@
+---
+layout: base.njk
+title: Хореографические конкурсы — календарь | Наследники талантов
+description: Выберите город и дату конкурса, проверьте сроки подачи заявок, площадку и условия участия коллектива.
+bodyClass: home
+scripts: [hero.js, status.js, score.js]
+---
+{% set next = events[0] %}
+<section class="bill" data-bill>
+  <div class="bill-info">
+    <h1><span>Наследники талантов</span><small>Международный хореографический фестиваль-конкурс</small></h1>
+    <div class="bill-date" aria-live="polite"><span class="bill-day" data-b="day">{{ next.day }}</span><span class="bill-my"><span data-b="month">{{ next.month }}</span><span data-b="year">{{ next.year }}</span></span></div>
+    <p class="bill-city" data-b="city">{{ next.city }}</p>
+    <p class="bill-venue" data-b="venue">{{ next.venue }}, {{ next.street }}</p>
+    <p class="st bill-st row-{{ next.status }}" data-b="status" data-status data-end="{{ next.end }}" data-deadline="{{ next.deadline }}">{{ next.statusText }}</p>
+    <div class="acts"><a class="btn btn-lime" href="{{ next.url }}" data-b="link">Условия и взносы</a><a class="btn btn-line" href="/calendar.html">Весь календарь</a></div>
+  </div>
+  <div class="bill-perf" aria-hidden="true"></div>
+  <div class="bill-photo">{% for e in events %}{% if e.photo %}<div class="bill-slide{% if loop.first %} is-on{% endif %}" data-slide="{{ { day: e.day, month: e.month, year: e.year, city: e.city, venue: e.venue + (', ' + e.street if e.street else ''), status: e.status, statusText: e.statusText, end: e.end, deadline: e.deadline or '', url: e.url or '/calendar.html' } | json }}">{% pic e.photo, "", "(min-width: 900px) 58vw, 100vw", "eager" if loop.first else "" %}</div>{% endif %}{% endfor %}
+    <p class="bill-cap">Фото из архива фестиваля</p></div>
+  <div class="bill-nav" hidden><button type="button" data-prev aria-label="Предыдущий конкурс"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" data-next aria-label="Следующий конкурс"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+</section>
+
+<section class="board">
+  <div class="board-head"><h2>Афиша</h2><a href="/calendar.html">Все даты и фильтры</a></div>
+  <ol class="rows">{% for e in events | limit(6) %}{% include "row.njk" %}{% endfor %}</ol>
+</section>
+
+<section class="how">
+  <h2>Как выйти на сцену</h2>
+  <ol>
+    <li><b>Выберите город</b><p>Откройте конкурс и прочитайте условия: даты, сцену, взносы, номинации.</p></li>
+    <li><b>Отправьте заявку</b><p>Опишите коллектив и номера. Оргкомитет подтвердит заявку и в течение суток пришлёт расчёт взноса.</p></li>
+    <li><b>Танцуйте</b><p>После каждого блока вас ждут круглый стол с жюри и награждение. До вечера ждать не нужно.</p></li>
+  </ol>
+</section>
+
+<section class="score" id="ocenka">
+  <div class="score-text"><h2>Примерьте оценку жюри</h2><p>Каждый член жюри ставит от 1 до 10 баллов по пяти критериям. Подвигайте ползунки и посмотрите, какое звание получит номер.</p><a href="/info.html#ocenki">Все правила оценки</a></div>
+  <form class="score-box" data-score>
+    {% for c in ["Техника исполнения","Композиция","Имидж","Артистизм","Зрелищность"] %}<div class="score-row"><label for="c{{ loop.index }}">{{ c }}</label><input id="c{{ loop.index }}" type="range" min="1" max="10" value="{{ [8,9,8,9,8][loop.index0] }}"><output for="c{{ loop.index }}">{{ [8,9,8,9,8][loop.index0] }}</output></div>{% endfor %}
+    <p class="score-sum" role="status"><b data-sum>42</b><span data-title>Лауреат II степени</span></p>
+  </form>
+</section>
+
+<section class="stage-photo">{% pic "g16", "Александр Казаков поздравляет участников на сцене, дети тянут к нему руки", "100vw" %}
+  <div class="kids"><h2>Дети судят детей</h2><p>Кроме Почётного жюри, номера оценивает Альтернативное детское жюри: два-три юных артиста от 8 до 16 лет. У них свои дипломы, и на баллы взрослых они не влияют.</p><a href="/info.html#detskoe">Как попасть в детское жюри</a></div>
+</section>
+
+<section class="judges">
+  <div class="board-head"><h2>Почётное жюри</h2><a href="/jury.html">Все {{ jury.length }} экспертов</a></div>
+  <div class="faces faces-row">{% for k in ["j-druzhinin-egor","j-filin-sergey","j-mehdiev-ramil","j-bartkaytis-elena","j-smirnov-sergey","j-gurvich-ekaterina"] %}{% set j = jury | find("img", k) %}{% include "person.njk" %}{% endfor %}</div>
+  <p class="note">Состав жюри в каждом городе свой. Он указан на странице конкурса.</p>
+</section>
+
+<section class="letter">
+  <figure>{% pic "kazakov", "Александр Казаков, руководитель фестиваля", "(min-width: 900px) 30vw, 80vw" %}</figure>
+  <div><blockquote><p>Каждый конкурс «Наследники талантов» — это важный шаг на пути творческого и личного роста каждого участника.</p></blockquote>
+  <details><summary>Прочитать обращение</summary><p>Дорогие друзья! Если вы читаете эти слова, значит, вы уже сделали правильный выбор. «Наследники талантов» — это престижная творческая площадка, объединяющая начинающих и продолжающих артистов, их педагогов, руководителей и профессиональных членов жюри в едином созидательном контексте Искусства.</p><p>Это уникальная атмосфера честного и справедливого состязания, возможность получить профессиональные рекомендации от экспертов и показать своё творчество на лучших площадках России.</p><p>Я приглашаю каждого из вас стать частью большой творческой истории под названием «Наследники талантов»!</p></details>
+  <p class="letter-by">Александр Игоревич Казаков,<br>руководитель фестиваля</p></div>
+</section>
+
+<section class="reel"><div class="board-head"><h2>На сцене</h2><a href="/album.html">Вся фотогалерея</a></div>
+<div class="strip" tabindex="0" role="region" aria-label="Фотографии, прокрутка вбок">{% for p in photos | skip(1) | limit(9) %}{% pic p.id, p.alt, "(min-width: 900px) 40vw, 80vw" %}{% endfor %}</div></section>

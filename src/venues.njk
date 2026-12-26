@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: /venues.html
+title: Площадки и сцены конкурса | Наследники талантов
+description: "Театры, концертные залы и дворцы культуры, где проходит «Наследники талантов»: Планета КВН, ЗИЛ, Останкино, «Урал»."
+crumb: Площадки
+---
+{% include "crumbs.njk" %}
+<h1 class="page-h">Площадки</h1>
+<p class="lead">Театры, концертные залы и дворцы культуры, на сценах которых выступают участники.</p>
+<dl class="venues">{% for c in cities %}<div><dt>{{ c.name }}</dt><dd>{% for v in c.venues %}<span>{{ v }}</span>{% endfor %}</dd></div>{% endfor %}</dl>

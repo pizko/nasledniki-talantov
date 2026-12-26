@@ -1,0 +1,7 @@
+﻿Старый адрес,Новый адрес,Код,Причина
+index calendar jury cities venues album info contacts apply volunteer (.html),без изменений,200,Адреса сохранены
+event.html?id=ekaterinburg-17-01-1794220693719,/events/ekaterinburg-2027-01-17/,301,Своя страница события
+event.html?id=moskva-1793097006390,/events/moskva-2026-12-12/,301,Своя страница события
+event.html?id=(остальные),/calendar.html,301,Для старых событий нет подробных данных
+/documents/*.pdf,/assets/docs/*.pdf,301,Документы перенесены
+info.html?go=ocenki,/info.html#ocenki,301,Якорь вместо параметра

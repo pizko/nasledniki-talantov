@@ -1,0 +1,13 @@
+---
+layout: base.njk
+permalink: /event.html
+title: Конкурс переехал на новую страницу | Наследники талантов
+description: Старые ссылки на события теперь ведут на отдельные страницы конкурсов. Откройте нужный город в календаре.
+noindex: true
+eleventyExcludeFromCollections: true
+scripts: [old-event.js]
+crumb: Событие
+---
+{% include "crumbs.njk" %}
+<h1 class="page-h">Выберите конкурс</h1>
+<ul class="pad links">{% for e in events %}{% if e.url %}<li><a href="{{ e.url }}" data-old="{{ e.oldId }}">{{ e.city }}, {{ e.contestText }}</a></li>{% endif %}{% endfor %}<li><a href="/calendar.html">Весь календарь</a></li></ul>

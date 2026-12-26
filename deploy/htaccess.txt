@@ -1,0 +1,12 @@
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteCond %{QUERY_STRING} id=ekaterinburg-17-01
+RewriteRule ^event\.html$ /events/ekaterinburg-2027-01-17/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} id=moskva-1793097006390
+RewriteRule ^event\.html$ /events/moskva-2026-12-12/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} id=.
+RewriteRule ^event\.html$ /calendar.html [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} go=ocenki
+RewriteRule ^info\.html$ /info.html#ocenki [R=301,L,NE,QSD]
+RewriteRule ^documents/(.+)$ /assets/docs/$1 [R=301,L]
+RewriteRule ^index\.html$ / [R=301,L]

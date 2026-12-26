@@ -1,0 +1,12 @@
+---
+layout: base.njk
+permalink: /cities.html
+title: Города конкурса «Наследники талантов»
+description: "Девять городов, где проходит конкурс: Москва, Санкт-Петербург, Казань, Екатеринбург, Сочи, Волгоград и другие. Даты по городам."
+crumb: Города
+scripts: [flap.js]
+---
+{% include "crumbs.njk" %}
+<h1 class="page-h">Города</h1>
+<p class="lead">Конкурс приезжает в девять городов России. Если вашей даты пока нет, спросите у оргкомитета о планах на сезон.</p>
+<ul class="towns">{% for c in cities %}<li><h2 data-flap>{{ c.name }}</h2><ul>{% for e in events | where("city", c.name) %}<li>{% if e.url %}<a href="{{ e.url }}">{{ e.dates }}</a>{% else %}{{ e.dates }}{% endif %}</li>{% else %}<li>Дата следующего конкурса уточняется</li>{% endfor %}</ul></li>{% endfor %}</ul>

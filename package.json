@@ -1,0 +1,8 @@
+{ "name": "nasledniki-talantov", "private": true, "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "build:prod": "PREVIEW=0 PATH_PREFIX=/ eleventy",
+    "check": "node tools/check.mjs",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": { "@11ty/eleventy": "3.2.0" } }

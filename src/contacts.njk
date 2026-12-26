@@ -1,0 +1,12 @@
+---
+layout: base.njk
+permalink: /contacts.html
+title: Контакты оргкомитета | Наследники талантов
+description: "Телефоны кураторов Ирины и Анны, почта, ВКонтакте и канал MAX фестиваля-конкурса «Наследники талантов»."
+crumb: Контакты
+---
+{% include "crumbs.njk" %}
+<h1 class="page-h">Контакты</h1>
+<div class="tels">{% for p in site.phones %}<p><a href="tel:{{ p[1] }}">{{ p[0] }}</a><span>{{ p[2] }}, куратор конкурса</span></p>{% endfor %}</div>
+<ul class="pad links"><li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li><li><a href="{{ site.vk }}" rel="noopener">ВКонтакте</a></li><li><a href="{{ site.max }}" rel="noopener">Канал в MAX</a></li></ul>
+<p class="note pad">Заявки, чеки и исправления присылайте на почту: так они точно попадут в программу.</p>

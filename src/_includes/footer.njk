@@ -1,0 +1,9 @@
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-name">Наследники талантов</p>
+    <nav aria-label="В подвале">{% for n in site.nav %}<a href="{{ n[0] }}">{{ n[1] }}</a>{% endfor %}<a href="/venues.html">Площадки</a><a href="/volunteer.html">Волонтёрам</a></nav>
+    <div>{% for p in site.phones %}<p><a href="tel:{{ p[1] }}">{{ p[0] }}</a>, {{ p[2] }}</p>{% endfor %}<p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p><p><a href="{{ site.vk }}" rel="noopener">ВКонтакте</a> &nbsp; <a href="{{ site.max }}" rel="noopener">Канал в MAX</a></p></div>
+    <nav aria-label="Документы">{% for d in docs %}{% if d.file != "ekb.pdf" %}<a href="/assets/docs/{{ d.file }}">{{ d.name }}</a>{% endif %}{% endfor %}</nav>
+  </div>
+  <p class="foot-legal">АНО ДПО Центр «Культурное наследие», ОГРН 1185000002021, ИНН 5040155747. 140101, Московская область, г. Раменское, ул. Рабочая, 20, оф. 1</p>
+</footer>

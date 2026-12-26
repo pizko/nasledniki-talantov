@@ -1,0 +1,39 @@
+---js
+{
+  layout: "base.njk",
+  pagination: { data: "events", size: 1, alias: "e", before: (a) => a.filter((x) => x.slug) },
+  permalink: "/events/{{ e.slug }}/", parent: ["/calendar.html", "Календарь"], scripts: ["status.js", "calc.js"],
+  eleventyComputed: { title: "Конкурс танца — {{ e.city }}, {{ e.contestText }} | Наследники талантов", description: "«Наследники талантов» {{ e.in }}, конкурсный день {{ e.contestText }}. {{ e.venue }}. Жюри, условия и положение конкурса.", crumb: "{{ e.city }}, {{ e.contestText }}" }
+}
+---
+{% include "crumbs.njk" %}
+<article itemscope itemtype="https://schema.org/Event">
+  <meta itemprop="eventStatus" content="https://schema.org/EventScheduled"><meta itemprop="eventAttendanceMode" content="https://schema.org/OfflineEventAttendanceMode">
+  <meta itemprop="startDate" content="{{ e.start }}"><meta itemprop="endDate" content="{{ e.end }}"><meta itemprop="image" content="{{ ('/assets/img/' + e.poster + '-900.jpg') | abs }}">
+  <span itemprop="organizer" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="АНО ДПО Центр «Культурное наследие»"><meta itemprop="url" content="{{ '/' | abs }}"></span>
+  <div class="ticket">
+    <div class="ticket-main">
+      <h1 itemprop="name"><span>{{ e.city }}</span><small>Фестиваль-конкурс «Наследники талантов»</small></h1>
+      <p class="ticket-venue" itemprop="location" itemscope itemtype="https://schema.org/Place"><b itemprop="name">{{ e.venue }}</b><br><span itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><span itemprop="streetAddress">{{ e.street }}</span><meta itemprop="addressLocality" content="{{ e.city }}"><meta itemprop="addressCountry" content="RU"></span> <a href="https://yandex.ru/maps/?text={{ e.city }}, {{ e.street }}" rel="noopener" data-goal="venue_route">Маршрут</a></p>
+      <p class="st row-{{ e.status }}" data-status data-end="{{ e.end }}" data-deadline="{{ e.deadline }}">{{ e.statusText }}</p>
+    </div>
+    <div class="ticket-stub"><span class="ticket-day">{{ e.day }}</span><span>{{ e.month }} {{ e.year }}</span><span class="ticket-trip">Вся поездка: {{ e.dates }}</span></div>
+  </div>
+  <div class="ev">
+    <div class="ev-body">
+      {% if e.status != "past" %}
+      <section data-live><h2>Заявки</h2><p>По положению заявки без проживания принимали до {{ e.deadlineText }}{% if e.stayText %}, с проживанием — до {{ e.stayText }}{% endif %}. Приём идёт до заполнения программы, поэтому свободные места уточните у оргкомитета.</p>
+      <div class="acts"><a class="btn btn-lime" href="/apply.html?event={{ e.slug }}" data-goal="apply_start">Составить заявку</a><a class="btn btn-ink" href="tel:{{ site.phones[0][1] }}">{{ site.phones[0][0] }}</a></div></section>
+      {% else %}<section><h2>Конкурс прошёл</h2><p>Спасибо всем, кто вышел на сцену. Фотографии организаторы публикуют <a href="{{ site.vk }}" rel="noopener">ВКонтакте</a>, а следующая дата — <a href="{{ events[0].url }}">{{ events[0].city }}, {{ events[0].contestText }}</a>.</p></section>{% endif %}
+      {% if e.fees %}<section><h2>Взносы</h2><dl class="fees">{% for f in e.fees %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endfor %}</dl>
+      <form class="calc" data-calc><label for="ppl">Сколько человек в номере?</label><input id="ppl" type="number" inputmode="numeric" min="1" max="200" value="12"><p role="status">Взнос за номер: <b data-fee>12 000 ₽</b></p></form>
+      <p class="note">Если выставляете ансамбли от 11 человек, на второй номер скидка 3%, на третий и следующие — 5%. Точный расчёт пришлёт оргкомитет.</p></section>{% endif %}
+      <section><h2>Сцена и зал</h2><p>Сцена {{ e.stage }}. В зале {{ e.seats }} мест.</p></section>
+      <section><h2>Конкурсный день</h2><p>Программа делится на блоки. После каждого блока идут круглый стол с жюри и награждение. На круглом столе разбирают один номер коллектива, комментарии по второму присылают по запросу в течение 14 дней.</p></section>
+      {% if e.hotels %}<section><h2>Проживание</h2><dl class="fees">{% for h in e.hotels %}<div><dt>{{ h[0] }}</dt><dd>{{ h[1] }}</dd></div>{% endfor %}</dl><p>Пакет от 14 600 ₽: трансфер, обзорная экскурсия, номер на 2–3 человек, завтрак и участие одного ансамблевого номера при подаче двух и более. Каждое 21-е место бесплатно.</p></section>{% endif %}
+      <section><h2>Положение конкурса</h2><p><a class="doc" href="/assets/docs/{{ e.doc }}" data-goal="rules_download" data-goal-id="{{ e.slug }}">Открыть положение</a> {{ e.docInfo }}</p></section>
+    </div>
+    <aside class="ev-side"><figure>{% pic e.poster, "Афиша конкурса: " + e.city + ", " + e.contestText, "(min-width: 900px) 32vw, 90vw" %}</figure></aside>
+  </div>
+  <section class="judges"><h2>Жюри {{ e.in }}</h2><div class="faces">{% for k in e.jury %}{% set j = jury | find("img", k) %}{% include "person.njk" %}{% endfor %}</div></section>
+</article>

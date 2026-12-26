@@ -1,0 +1,12 @@
+---
+layout: base.njk
+permalink: /album.html
+title: Фотографии с конкурсов | Наследники талантов
+description: Фотографии выступлений и награждений хореографического фестиваля-конкурса «Наследники талантов».
+crumb: Фото
+scripts: [album.js]
+---
+{% include "crumbs.njk" %}
+<h1 class="page-h">Фото</h1>
+<div class="album" data-album>{% for p in photos %}<a href="/assets/img/{{ p.id }}-{{ images[p.id].widths | last }}.jpg">{% pic p.id, p.alt, "(min-width: 900px) 33vw, 50vw" %}</a>{% endfor %}</div>
+<dialog class="light" aria-label="Просмотр фотографии"><button type="button" data-close>Закрыть</button><img src="/assets/img/g04-320.jpg" alt=""><div><button type="button" data-step="-1" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><p></p><button type="button" data-step="1" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div></dialog>

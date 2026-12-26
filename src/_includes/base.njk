@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"{% if site.metrika and not preview %} data-metrika="{{ site.metrika }}"{% endif %}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="robots" content="{% if preview or noindex %}noindex, follow{% else %}index, follow{% endif %}">
+<link rel="canonical" href="{{ page.url | abs }}">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ page.url | abs }}"><meta property="og:image" content="{{ '/assets/img/cover.jpg' | abs }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{{ coverAlt }}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{ title }}"><meta name="twitter:description" content="{{ description }}"><meta name="twitter:image" content="{{ '/assets/img/cover.jpg' | abs }}">
+<meta name="theme-color" content="{{ themeColor }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{% for f in preload %}<link rel="preload" href="/assets/fonts/{{ f }}" as="font" type="font/woff2" crossorigin>
+{% endfor %}<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<script type="module" src="/assets/js/main.js"></script>
+<script type="module" src="/assets/js/analytics.js"></script>
+{% for s in scripts %}<script type="module" src="/assets/js/{{ s }}"></script>
+{% endfor %}</head>
+<body class="{{ bodyClass }}">
+<a class="skip" href="#main">К содержанию</a>
+{% include "header.njk" %}
+<main id="main">
+{{ content | safe }}
+</main>
+{% include "footer.njk" %}
+{% if site.metrika and not preview %}<div class="consent" data-consent hidden role="region" aria-label="Согласие на статистику"><p>Разрешите Яндекс Метрике считать посещения? Это помогает улучшать сайт.</p><button value="1">Разрешить</button><button value="0">Не надо</button></div>{% endif %}
+</body>
+</html>

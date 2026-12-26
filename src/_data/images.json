@@ -1,0 +1,564 @@
+{
+"g00": {
+"w": 807,
+"h": 597,
+"widths": [
+320,
+640,
+807
+],
+"src": "img-nt/g00.jpg"
+},
+"g01": {
+"w": 960,
+"h": 640,
+"widths": [
+320,
+640,
+960
+],
+"src": "img-nt/g01.jpg"
+},
+"g02": {
+"w": 853,
+"h": 1280,
+"widths": [
+320,
+640,
+853
+],
+"src": "img-nt/g02.jpg"
+},
+"g03": {
+"w": 809,
+"h": 640,
+"widths": [
+320,
+640,
+809
+],
+"src": "img-nt/g03.jpg"
+},
+"g04": {
+"w": 930,
+"h": 588,
+"widths": [
+320,
+640,
+930
+],
+"src": "img-nt/g04.jpg"
+},
+"g05": {
+"w": 1125,
+"h": 750,
+"widths": [
+320,
+640,
+1125
+],
+"src": "img-nt/g05.jpg"
+},
+"g06": {
+"w": 852,
+"h": 1043,
+"widths": [
+320,
+640,
+852
+],
+"src": "img-nt/g06.jpg"
+},
+"g07": {
+"w": 960,
+"h": 640,
+"widths": [
+320,
+640,
+960
+],
+"src": "img-nt/g07.jpg"
+},
+"g08": {
+"w": 960,
+"h": 640,
+"widths": [
+320,
+640,
+960
+],
+"src": "img-nt/g08.jpg"
+},
+"g09": {
+"w": 903,
+"h": 602,
+"widths": [
+320,
+640,
+903
+],
+"src": "img-nt/g09.jpg"
+},
+"g10": {
+"w": 866,
+"h": 577,
+"widths": [
+320,
+640,
+866
+],
+"src": "img-nt/g10.jpg"
+},
+"g11": {
+"w": 853,
+"h": 1280,
+"widths": [
+320,
+640,
+853
+],
+"src": "img-nt/g11.jpg"
+},
+"g12": {
+"w": 960,
+"h": 640,
+"widths": [
+320,
+640,
+960
+],
+"src": "img-nt/g12.jpg"
+},
+"g13": {
+"w": 1125,
+"h": 750,
+"widths": [
+320,
+640,
+1125
+],
+"src": "img-nt/g13.jpg"
+},
+"g14": {
+"w": 960,
+"h": 640,
+"widths": [
+320,
+640,
+960
+],
+"src": "img-nt/g14.jpg"
+},
+"g15": {
+"w": 960,
+"h": 640,
+"widths": [
+320,
+640,
+960
+],
+"src": "img-nt/g15.jpg"
+},
+"g16": {
+"w": 1280,
+"h": 960,
+"widths": [
+320,
+640,
+960,
+1280
+],
+"src": "img-nt/g16.jpg"
+},
+"g17": {
+"w": 836,
+"h": 557,
+"widths": [
+320,
+640,
+836
+],
+"src": "img-nt/g17.jpg"
+},
+"kazakov": {
+"w": 800,
+"h": 1164,
+"widths": [
+320,
+640,
+800
+],
+"src": "img-nt/kazakov.jpg"
+},
+"ekb-poster": {
+"w": 900,
+"h": 1276,
+"widths": [
+320,
+640,
+900
+],
+"src": "img-nt/ev-ekb.jpg"
+},
+"msk-poster": {
+"w": 900,
+"h": 1241,
+"widths": [
+320,
+640,
+900
+],
+"src": "img-nt/ev-msk.jpg"
+},
+"j-mehdiev-ramil": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/mehdiev-ramil.jpg"
+},
+"j-kazakov": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/kazakov.jpg"
+},
+"j-bartkaytis-elena": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/bartkaytis-elena.jpg"
+},
+"j-smirnov-sergey": {
+"w": 514,
+"h": 617,
+"widths": [
+320,
+514
+],
+"src": "img-nt/smirnov-sergey.jpg"
+},
+"j-sitnikova-anna": {
+"w": 514,
+"h": 617,
+"widths": [
+320,
+514
+],
+"src": "img-nt/sitnikova-anna.jpg"
+},
+"j-shuk-olga": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/shuk-olga.jpg"
+},
+"j-filin-sergey": {
+"w": 514,
+"h": 617,
+"widths": [
+320,
+514
+],
+"src": "img-nt/filin-sergey.jpg"
+},
+"j-mustafin-roman": {
+"w": 429,
+"h": 514,
+"widths": [
+320,
+429
+],
+"src": "img-nt/mustafin-roman.jpg"
+},
+"j-mogilev-aleksandr": {
+"w": 393,
+"h": 472,
+"widths": [
+320,
+393
+],
+"src": "img-nt/mogilev-aleksandr.jpg"
+},
+"j-medvedev-sergey": {
+"w": 514,
+"h": 617,
+"widths": [
+320,
+514
+],
+"src": "img-nt/medvedev-sergey.jpg"
+},
+"j-levitskaya-filippova-natalya": {
+"w": 514,
+"h": 617,
+"widths": [
+320,
+514
+],
+"src": "img-nt/levitskaya-filippova-natalya.jpg"
+},
+"j-matulevskiy-konstantin": {
+"w": 514,
+"h": 617,
+"widths": [
+320,
+514
+],
+"src": "img-nt/matulevskiy-konstantin.jpg"
+},
+"j-labovkina-olga": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/labovkina-olga.jpg"
+},
+"j-manilov-ilya": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/manilov-ilya.jpg"
+},
+"j-druzhinin-egor": {
+"w": 514,
+"h": 617,
+"widths": [
+320,
+514
+],
+"src": "img-nt/druzhinin-egor.jpg"
+},
+"j-derevyagin-yuriy": {
+"w": 514,
+"h": 617,
+"widths": [
+320,
+514
+],
+"src": "img-nt/derevyagin-yuriy.jpg"
+},
+"j-gurvich-ekaterina": {
+"w": 455,
+"h": 546,
+"widths": [
+320,
+455
+],
+"src": "img-nt/gurvich-ekaterina.jpg"
+},
+"j-inozemtseva-elena": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/inozemtseva-elena.jpg"
+},
+"j-duka-svetlana": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/duka-svetlana.jpg"
+},
+"j-galichanin-albert": {
+"w": 514,
+"h": 617,
+"widths": [
+320,
+514
+],
+"src": "img-nt/galichanin-albert.jpg"
+},
+"j-gerasimova-yuliya": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/gerasimova-yuliya.jpg"
+},
+"j-belikov-andrey": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/belikov-andrey.jpg"
+},
+"j-razzhivin-andrey": {
+"w": 514,
+"h": 617,
+"widths": [
+320,
+514
+],
+"src": "img-nt/razzhivin-andrey.jpg"
+},
+"j-ovechkina-irina": {
+"w": 514,
+"h": 617,
+"widths": [
+320,
+514
+],
+"src": "img-nt/ovechkina-irina.jpg"
+},
+"j-neyshtadt-marina": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/neyshtadt-marina.jpg"
+},
+"j-shengeliya-dzhondo": {
+"w": 435,
+"h": 522,
+"widths": [
+320,
+435
+],
+"src": "img-nt/shengeliya-dzhondo.jpg"
+},
+"j-butylkina-elena": {
+"w": 514,
+"h": 617,
+"widths": [
+320,
+514
+],
+"src": "img-nt/butylkina-elena.jpg"
+},
+"j-ishoev-ivan": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/ishoev-ivan.jpg"
+},
+"j-ulivanov-vitaliy": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/ulivanov-vitaliy.jpg"
+},
+"j-giglauri-vadim": {
+"w": 427,
+"h": 512,
+"widths": [
+320,
+427
+],
+"src": "img-nt/giglauri-vadim.jpg"
+},
+"j-roppelt-igor": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/roppelt-igor.jpg"
+},
+"j-haritonov-nikita": {
+"w": 514,
+"h": 617,
+"widths": [
+320,
+514
+],
+"src": "img-nt/haritonov-nikita.jpg"
+},
+"j-busygina-lyudmila": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/busygina-lyudmila.jpg"
+},
+"j-prosekova-natalya": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/prosekova-natalya.jpg"
+},
+"j-kiryan-stanislav": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/kiryan-stanislav.jpg"
+},
+"j-vinokur-anastasiya": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/vinokur-anastasiya.jpg"
+},
+"j-avgustinovich-marta": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/avgustinovich-marta.jpg"
+},
+"j-polunina-larisa": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/polunina-larisa.jpg"
+},
+"j-prosvetova-elvira": {
+"w": 520,
+"h": 624,
+"widths": [
+320,
+520
+],
+"src": "img-nt/prosvetova-elvira.jpg"
+}
+}

@@ -1,0 +1,4 @@
+<li class="row row-{{ e.status }}" data-row data-city="{{ e.city }}" data-month="{{ e.monthNum }}" data-end="{{ e.end }}" data-deadline="{{ e.deadline }}">
+{% if e.url %}<a href="{{ e.url }}" data-goal="event_open" data-goal-id="{{ e.slug }}">{% else %}<div>{% endif %}
+<time datetime="{{ e.start }}">{{ e.dates }}</time><b data-flap>{{ e.city }}</b><span class="row-venue">{{ e.venue or "Площадка не указана" }}</span><span class="st" data-status>{{ e.statusText }}</span>
+{% if e.url %}</a>{% else %}</div>{% endif %}</li>

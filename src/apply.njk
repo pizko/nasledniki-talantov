@@ -1,0 +1,26 @@
+---
+layout: base.njk
+permalink: /apply.html
+title: Подать заявку на конкурс | Наследники талантов
+description: Составьте заявку на участие коллектива и отправьте её в оргкомитет письмом. Понадобятся название, руководитель и сведения о номере.
+crumb: Заявка
+scripts: [apply.js]
+---
+{% include "crumbs.njk" %}
+<h1 class="page-h">Заявка</h1>
+<div class="apply">
+<form class="form" data-apply data-to="{{ site.email }}" novalidate>
+  <div class="field"><label for="a-ev">Конкурс</label><select id="a-ev" name="event" data-label="Конкурс">{% for e in events %}{% if e.url and e.status != "past" %}<option value="{{ e.slug }}">{{ e.city }}, {{ e.contestText }}</option>{% endif %}{% endfor %}<option value="plan">Другой город, прошу сообщить даты</option></select></div>
+  {% for f in [["team","Коллектив или участник","organization","text",true],["head","Руководитель, ФИО","name","text",true],["tel","Телефон","tel","tel",true],["mail","Электронная почта","email","email",true],["city","Ваш город","address-level2","text",true]] %}<div class="field"><label for="a-{{ f[0] }}">{{ f[1] }}</label><input id="a-{{ f[0] }}" name="{{ f[0] }}" type="{{ f[3] }}" autocomplete="{{ f[2] }}" data-label="{{ f[1] }}" required aria-describedby="x-{{ f[0] }}"><p class="err" id="x-{{ f[0] }}" hidden>{{ "Нужен номер из 11 цифр." if f[0] == "tel" else ("Проверьте адрес: нужен вид имя@почта.ru." if f[0] == "mail" else "Заполните это поле.") }}</p></div>{% endfor %}
+  <fieldset><legend>Первый номер</legend>
+  <div class="field"><label for="a-nom">Номинация</label><select id="a-nom" name="nom" data-label="Номинация">{% for n in ["Детский танец","Классический танец","Народный танец","Народно-стилизованный танец","Эстрадный танец","Современный танец","Уличный танец","Танцевальное шоу","Хореографический спектакль","Родительская номинация"] %}<option>{{ n }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="a-age">Возрастная группа</label><select id="a-age" name="age" data-label="Возрастная группа">{% for n in ["Дошкольная, 5–6 лет","Младшая, 7–9 лет","Средняя, 10–13 лет","Юношеская, 14–16 лет","Старшая, 17–25 лет","Взрослая, от 26 лет","Смешанная"] %}<option>{{ n }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="a-num">Название и хронометраж</label><input id="a-num" name="num" data-label="Название и хронометраж" placeholder="«Этюд», 2:45"></div>
+  <div class="field"><label for="a-mus">Музыка: трек, композитор, автор слов</label><input id="a-mus" name="mus" data-label="Музыка"></div>
+  <div class="field"><label for="a-ppl">Сколько исполнителей</label><input id="a-ppl" name="ppl" type="number" inputmode="numeric" min="1" data-label="Исполнителей"></div></fieldset>
+  <div class="field"><label for="a-more">Другие номера, реквизит, пожелания</label><textarea id="a-more" name="more" rows="4" data-label="Дополнительно"></textarea></div>
+  <button class="btn btn-lime" type="submit">Собрать заявку</button>
+</form>
+<aside class="letter-out"><h2>Письмо в оргкомитет</h2><p data-hint>Заполните форму, и здесь появится готовый текст. Сайт ничего не сохраняет: письмо вы отправите сами со своей почты.</p><pre tabindex="0" aria-label="Текст заявки" hidden></pre><div class="acts" data-out hidden><a class="btn btn-lime" href="mailto:{{ site.email }}" data-goal="apply_outbound">Открыть в почте</a><button class="btn btn-line" type="button" data-copy>Скопировать</button></div><p role="status" data-copied></p>
+<p>Удобнее бланк? Он в конце <a href="/assets/docs/ekb.pdf">положения</a>. Вопросы: <a href="tel:{{ site.phones[0][1] }}">{{ site.phones[0][0] }}</a>.</p></aside>
+</div>

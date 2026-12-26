@@ -1,0 +1,19 @@
+---
+layout: base.njk
+permalink: /calendar.html
+title: Календарь конкурсов 2026–2027 | Наследники талантов
+description: "Даты и города хореографического конкурса «Наследники талантов»: ближайшие события, сроки подачи заявок и архив сезонов."
+crumb: Календарь
+scripts: [status.js, calendar.js]
+---
+{% include "crumbs.njk" %}
+<h1 class="page-h">Календарь</h1>
+<form class="filters" data-filters>
+  <div><label for="fc">Город</label><select id="fc" name="city"><option value="">Все города</option>{% for c in ["Екатеринбург","Москва","Казань","Санкт-Петербург","Волгоград","Ярославль","Удельная"] %}<option>{{ c }}</option>{% endfor %}</select></div>
+  <div><label for="fm">Месяц</label><select id="fm" name="month"><option value="">Любой</option>{% for m in ["январь","февраль","март","апрель","май","","июль","","","октябрь","ноябрь","декабрь"] %}{% if m %}<option value="{{ loop.index }}">{{ m }}</option>{% endif %}{% endfor %}</select></div>
+  <button class="btn btn-ink" type="reset">Сбросить</button>
+  <p role="status" data-found></p>
+</form>
+<div class="board board-page">{% for s in ["2026–2027","2025–2026","Раньше"] %}<section data-season><h2>{{ "Сезон " + s if s != "Раньше" else "Прошлые сезоны" }}</h2><ol class="rows">{% for e in events | where("season", s) %}{% include "row.njk" %}{% endfor %}</ol></section>{% endfor %}</div>
+<p class="note pad" data-empty hidden>На этот месяц в выбранном городе событий нет. Сбросьте фильтр или <a href="{{ site.vk }}" rel="noopener">следите за анонсами ВКонтакте</a>.</p>
+<p class="note pad">Новые даты сезона организаторы сначала объявляют <a href="{{ site.vk }}" rel="noopener">ВКонтакте</a> и <a href="{{ site.max }}" rel="noopener">в MAX</a>.</p>
